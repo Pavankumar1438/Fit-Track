@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Insights — FitTrack Pro</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+    <header>
+      <h1>FitTrack Pro</h1>
+      <nav class="top-nav">
+        <a href="dashboard.html">Daily Overview</a>
+        <a href="activities.html">Activity Log</a>
+        <a href="meals.html">Meal Planner</a>
+        <a class="active" href="insights.html">Insights</a>
+      </nav>
+      <div id="clock" class="clock-display">--:--:--</div>
+    </header>
+
+    <main class="insights-page">
+      <h2>Insights & Summary</h2>
+
+      <section class="insight-graphs">
+        <div class="insight-block">
+          <h3>Weekly Activities</h3>
+          <div id="actBars" class="bars"></div>
+        </div>
+
+        <div class="insight-block">
+          <h3>Weekly Calories</h3>
+          <div id="calBars" class="bars"></div>
+        </div>
+      </section>
+
+      <section class="download-section">
+        <button id="insightDownload">Download Summary</button>
+      </section>
+    </main>
+
+    <div id="overlay" class="overlay" aria-hidden="true">
+      <div class="modal">
+        <div id="overlayContent"></div>
+        <button id="closeOverlay">Close</button>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

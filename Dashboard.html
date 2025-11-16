@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Daily Dashboard — FitTrack Pro</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+    <header>
+      <h1>FitTrack Pro</h1>
+      <nav class="top-nav">
+        <a class="active" href="dashboard.html">Daily Overview</a>
+        <a href="activities.html">Activity Log</a>
+        <a href="meals.html">Meal Planner</a>
+        <a href="insights.html">Insights</a>
+      </nav>
+      <div id="clock" class="clock-display">--:--:--</div>
+    </header>
+
+    <main class="dashboard">
+      <h2>Daily Wellness Overview</h2>
+
+      <section class="meters-row">
+        <div class="meter-card">
+          <p class="label">Steps</p>
+          <div class="ring" id="stepsRing"><span id="stepsVal">0</span></div>
+          <p class="goal-text" id="stepsGoalText"></p>
+        </div>
+
+        <div class="meter-card">
+          <p class="label">Calories Burned</p>
+          <div class="ring" id="calRing"><span id="calVal">0</span></div>
+          <p class="goal-text" id="calGoalText"></p>
+        </div>
+
+        <div class="meter-card">
+          <p class="label">Water Intake</p>
+          <div class="ring" id="waterRing"><span id="waterVal">0</span></div>
+          <p class="goal-text" id="waterGoalText"></p>
+        </div>
+      </section>
+
+      <section class="recent-list">
+        <h3>Recent Activities</h3>
+        <div id="recentActivities" class="activity-list"></div>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

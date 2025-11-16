@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Meal Planner — FitTrack Pro</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+    <header>
+      <h1>FitTrack Pro</h1>
+      <nav class="top-nav">
+        <a href="dashboard.html">Daily Overview</a>
+        <a href="activities.html">Activity Log</a>
+        <a class="active" href="meals.html">Meal Planner</a>
+        <a href="insights.html">Insights</a>
+      </nav>
+      <div id="clock" class="clock-display">--:--:--</div>
+    </header>
+
+    <main class="meals-page">
+      <h2>Meal Planner</h2>
+
+      <section class="meal-sections">
+
+        <!-- Breakfast -->
+        <div class="meal-tile">
+          <h3>Breakfast</h3>
+          <div id="breakfastList" class="meal-items"></div>
+
+          <div class="meal-add-box">
+            <input id="newBreakfastName" placeholder="Item name" />
+            <input id="newBreakfastCal" type="number" placeholder="Calories" />
+            <button id="addBreakfast">Add</button>
+          </div>
+        </div>
+
+        <!-- Lunch -->
+        <div class="meal-tile">
+          <h3>Lunch</h3>
+          <div id="lunchList" class="meal-items"></div>
+
+          <div class="meal-add-box">
+            <input id="newLunchName" placeholder="Item name" />
+            <input id="newLunchCal" type="number" placeholder="Calories" />
+            <button id="addLunch">Add</button>
+          </div>
+        </div>
+
+        <!-- Dinner -->
+        <div class="meal-tile">
+          <h3>Dinner</h3>
+          <div id="dinnerList" class="meal-items"></div>
+
+          <div class="meal-add-box">
+            <input id="newDinnerName" placeholder="Item name" />
+            <input id="newDinnerCal" type="number" placeholder="Calories" />
+            <button id="addDinner">Add</button>
+          </div>
+        </div>
+
+      </section>
+
+      <section class="total-calories">
+        <h3>Total Calories Today: <span id="totalCal">0</span></h3>
+      </section>
+
+    </main>
+
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

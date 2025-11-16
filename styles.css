@@ -1,0 +1,484 @@
+/* =====================================================
+   FitTrack Pro — ULTRA PREMIUM UI (styles.css)
+   Glassmorphism + Neumorphism + Animated Components
+   Professional Fitness-App UI
+   ===================================================== */
+
+/* -----------------------
+   Global Theme
+------------------------*/
+:root {
+  --bg1: #060b16;
+  --bg2: #0b1526;
+  --card: rgba(255, 255, 255, 0.06);
+  --card-strong: rgba(255, 255, 255, 0.12);
+  --glass: rgba(255, 255, 255, 0.06);
+  --muted: #9fb1c7;
+  --text: #eaf4ff;
+
+  --accent: #4ade80;
+  --accent-mid: #34d399;
+  --accent-2: #60a5fa;
+
+  --shadow: 0 18px 45px rgba(0, 0, 0, 0.5);
+  --shadow-soft: 0 12px 30px rgba(0, 0, 0, 0.35);
+
+  --radius: 16px;
+  --blur: 22px;
+  --trans: 0.25s;
+
+  font-family: "Inter", system-ui, sans-serif;
+}
+
+/* -----------------------
+   Page Background
+------------------------*/
+body {
+  margin: 0;
+  padding: 24px;
+  background:
+    radial-gradient(circle at 20% 10%, rgba(96,165,250,0.12), transparent 40%),
+    radial-gradient(circle at 80% 90%, rgba(74,222,128,0.12), transparent 45%),
+    linear-gradient(180deg, var(--bg1), var(--bg2));
+  color: var(--text);
+}
+
+/* -----------------------
+   App Container
+------------------------*/
+.app {
+  max-width: 1200px;
+  margin: auto;
+}
+
+/* -----------------------
+   Header + Navigation
+------------------------*/
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 26px;
+}
+
+h1 {
+  font-size: 30px;
+  background: linear-gradient(90deg, var(--accent-2), var(--accent));
+  -webkit-background-clip: text;
+  color: transparent;
+  font-weight: 700;
+}
+
+.top-nav {
+  display: flex;
+  gap: 12px;
+}
+
+.top-nav a {
+  padding: 10px 16px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--text);
+  text-decoration: none;
+  font-weight: 500;
+  border: 1px solid transparent;
+  transition: var(--trans);
+  backdrop-filter: blur(14px);
+}
+
+.top-nav a:hover {
+  background: rgba(255, 255, 255, 0.12);
+  transform: translateY(-4px);
+}
+
+.top-nav a.active {
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  color: #001;
+  box-shadow: var(--shadow-soft);
+  font-weight: 700;
+}
+
+/* -----------------------
+   Clock
+------------------------*/
+.clock-display {
+  padding: 8px 14px;
+  background: rgba(255,255,255,0.04);
+  border-radius: 12px;
+  font-size: 14px;
+  color: var(--muted);
+  border: 1px solid rgba(255,255,255,0.06);
+}
+
+/* -----------------------
+   Dashboard Meters
+------------------------*/
+.meters-row {
+  display: flex;
+  gap: 22px;
+  flex-wrap: wrap;
+  margin-bottom: 24px;
+}
+
+.meter-card {
+  width: 200px;
+  padding: 18px;
+  background: var(--card);
+  border-radius: var(--radius);
+  backdrop-filter: blur(var(--blur));
+  border: 1px solid rgba(255,255,255,0.08);
+  box-shadow: var(--shadow-soft);
+  text-align: center;
+  transition: var(--trans);
+}
+
+.meter-card:hover {
+  transform: translateY(-6px);
+}
+
+.label {
+  color: var(--muted);
+  font-size: 14px;
+  margin-bottom: 8px;
+}
+
+/* Animated Circular Progress */
+.ring {
+  width: 120px;
+  height: 120px;
+  margin: auto;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  position: relative;
+  background: conic-gradient(var(--accent) 0deg, rgba(255,255,255,0.08) 0deg);
+  transition: 0.6s ease;
+}
+
+.ring::before {
+  content: "";
+  position: absolute;
+  width: 78px;
+  height: 78px;
+  border-radius: 50%;
+  background: linear-gradient(180deg, var(--bg1), transparent);
+}
+
+.ring span {
+  position: relative;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+/* -----------------------
+   Activity List
+------------------------*/
+.activity-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-height: 350px;
+  overflow: auto;
+  padding-right: 6px;
+}
+
+.activity-row {
+  padding: 12px;
+  border-radius: 14px;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.06);
+  display: flex;
+  justify-content: space-between;
+  backdrop-filter: blur(14px);
+  transition: var(--trans);
+}
+
+.activity-row:hover {
+  transform: translateY(-4px);
+  background: rgba(255,255,255,0.08);
+}
+
+/* Filter Buttons */
+.filterBtn {
+  padding: 8px 12px;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.06);
+  border-radius: 10px;
+  color: #fff;
+  cursor: pointer;
+  transition: var(--trans);
+}
+
+.filterBtn:hover {
+  background: rgba(255,255,255,0.12);
+  transform: translateY(-3px);
+}
+
+/* Add Activity */
+#addActivityForm {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 14px;
+}
+
+#addActivityForm input,
+#addActivityForm select {
+  padding: 10px;
+  border-radius: 10px;
+  border: 1px solid rgba(255,255,255,0.05);
+  background: rgba(255,255,255,0.04);
+  color: #fff;
+}
+
+#addActBtn {
+  padding: 10px 14px;
+  background: linear-gradient(90deg, var(--accent-2), var(--accent));
+  border-radius: 10px;
+  border: none;
+  cursor: pointer;
+  font-weight: 700;
+  color: #001;
+  transition: var(--trans);
+}
+
+#addActBtn:hover {
+  transform: translateY(-4px);
+}
+
+/* -----------------------
+   Meal Planner
+------------------------*/
+.meal-sections {
+  display: flex;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+
+.meal-tile {
+  width: 31%;
+  min-width: 250px;
+  background: rgba(255,255,255,0.04);
+  border-radius: var(--radius);
+  padding: 18px;
+  backdrop-filter: blur(18px);
+  border: 1px solid rgba(255,255,255,0.06);
+  box-shadow: var(--shadow-soft);
+  transition: var(--trans);
+}
+
+.meal-tile:hover {
+  transform: translateY(-6px);
+}
+
+.meal-items {
+  margin-top: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.meal-item {
+  padding: 12px;
+  border-radius: 12px;
+  background: rgba(255,255,255,0.06);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255,255,255,0.06);
+  display: flex;
+  justify-content: space-between;
+}
+
+/* Add Meal Box */
+.meal-add-box {
+  margin-top: 12px;
+  display: flex;
+  gap: 10px;
+}
+
+.meal-add-box input {
+  padding: 9px;
+  border-radius: 10px;
+  border: 1px solid rgba(255,255,255,0.06);
+  background: rgba(255,255,255,0.04);
+  color: #fff;
+}
+
+.meal-add-box button {
+  padding: 10px 12px;
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  color: #001;
+  font-weight: 700;
+}
+
+/* -----------------------
+   Insights Graphs
+------------------------*/
+.insight-graphs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.insight-block {
+  width: 47%;
+  min-width: 260px;
+  padding: 16px;
+  background: rgba(255,255,255,0.06);
+  border-radius: var(--radius);
+  border: 1px solid rgba(255,255,255,0.06);
+  backdrop-filter: blur(14px);
+  box-shadow: var(--shadow-soft);
+}
+
+.bars {
+  display: flex;
+  align-items: end;
+  height: 180px;
+  gap: 12px;
+  margin-top: 14px;
+}
+
+.bar {
+  flex: 1;
+  border-radius: 12px;
+  background: linear-gradient(180deg, var(--accent), transparent);
+  display: flex;
+  justify-content: center;
+  align-items: end;
+  padding-bottom: 10px;
+  transition: var(--trans);
+}
+
+.bar:hover {
+  transform: translateY(-8px);
+  box-shadow: var(--shadow);
+}
+
+.bar .label {
+  writing-mode: vertical-rl;
+  font-size: 12px;
+  font-weight: bold;
+  color: #000;
+}
+
+/* Download */
+#insightDownload {
+  margin-top: 16px;
+  padding: 12px 18px;
+  background: linear-gradient(90deg, var(--accent-2), var(--accent));
+  border-radius: 12px;
+  border: none;
+  color: #001;
+  cursor: pointer;
+  font-weight: 700;
+  transition: var(--trans);
+}
+
+#insightDownload:hover {
+  transform: translateY(-6px);
+}
+
+/* -----------------------
+   Modal
+------------------------*/
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.65);
+  backdrop-filter: blur(10px);
+  display: none;
+  justify-content: center;
+  align-items: center;
+}
+
+.overlay.show {
+  display: flex;
+}
+
+.modal {
+  background: rgba(255,255,255,0.06);
+  border-radius: 14px;
+  padding: 22px;
+  width: 380px;
+  border: 1px solid rgba(255,255,255,0.08);
+  box-shadow: var(--shadow);
+}
+
+.modal button {
+  margin-top: 12px;
+  padding: 10px;
+  border-radius: 10px;
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  border: none;
+  color: #001;
+  font-weight: 700;
+}
+
+/* -----------------------
+   Utilities
+------------------------*/
+.muted { color: var(--muted); }
+.btn-ghost {
+  background: transparent;
+  border: 1px solid rgba(255,255,255,0.08);
+  padding: 8px 12px;
+  border-radius: 10px;
+  color: var(--text);
+  cursor: pointer;
+  transition: var(--trans);
+}
+.btn-ghost:hover {
+  background: rgba(255,255,255,0.12);
+  transform: translateY(-4px);
+}
+/* Add Meal Box — FIXED & PREMIUM */
+.meal-add-box {
+  margin-top: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  align-items: center;
+}
+
+.meal-add-box input {
+  flex: 1;
+  min-width: 140px;
+  padding: 11px;
+  border-radius: 10px;
+  border: 1px solid rgba(255,255,255,0.08);
+  background: rgba(255,255,255,0.06);
+  color: #fff;
+  font-size: 14px;
+}
+
+.meal-add-box button {
+  padding: 12px 16px;
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  color: #001;
+  font-weight: 700;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: var(--trans);
+}
+
+.meal-add-box button:hover {
+  transform: translateY(-4px);
+}
+
+/* Mobile Responsive Fix: stack neatly */
+@media (max-width: 520px) {
+  .meal-add-box {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .meal-add-box button {
+    width: 100%;
+  }
+}

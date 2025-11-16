@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Activity Log — FitTrack Pro</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+    <header>
+      <h1>FitTrack Pro</h1>
+      <nav class="top-nav">
+        <a href="dashboard.html">Daily Overview</a>
+        <a class="active" href="activities.html">Activity Log</a>
+        <a href="meals.html">Meal Planner</a>
+        <a href="insights.html">Insights</a>
+      </nav>
+      <div id="clock" class="clock-display">--:--:--</div>
+    </header>
+
+    <main class="activities-page">
+      <h2>Activity Log</h2>
+
+      <section class="activity-filters">
+        <button class="filterBtn" data-filter="all">All</button>
+        <button class="filterBtn" data-filter="Morning">Morning</button>
+        <button class="filterBtn" data-filter="Afternoon">Afternoon</button>
+        <button class="filterBtn" data-filter="Evening">Evening</button>
+      </section>
+
+      <section class="activity-section">
+        <div id="actList" class="activity-list"></div>
+      </section>
+
+      <section class="add-activity-section">
+        <h3>Add Activity</h3>
+        <form id="addActivityForm" onsubmit="return false;">
+          <input id="actName" placeholder="Activity Name" required />
+          <input id="actDur" type="number" placeholder="Duration (mins)" required min="1" />
+          <input id="actCal" type="number" placeholder="Calories Burned" required min="0" />
+
+          <select id="actWhen">
+            <option>Morning</option>
+            <option>Afternoon</option>
+            <option>Evening</option>
+          </select>
+
+          <button id="addActBtn">Add Activity</button>
+        </form>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
